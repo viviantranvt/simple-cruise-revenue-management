@@ -1,0 +1,5 @@
+cabin_type_id,code,description,max_occupancy
+1,IN,Interior,2
+2,OV,Oceanview,3
+3,BA,Balcony,3
+4,SU,Suite,4

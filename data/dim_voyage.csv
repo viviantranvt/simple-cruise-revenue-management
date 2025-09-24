@@ -1,0 +1,9 @@
+voyage_id,ship_id,sail_date,itinerary_code,nights,origin_port,region
+1,1,2025-11-01,CAR3,3,1,Caribbean
+2,1,2025-11-15,CAR4,4,2,Caribbean
+3,1,2025-11-29,CAR7,7,1,Caribbean
+4,1,2025-12-13,CAR5,5,2,Caribbean
+5,2,2025-11-01,CAR3,3,1,Caribbean
+6,2,2025-11-15,CAR4,4,2,Caribbean
+7,2,2025-11-29,CAR7,7,1,Caribbean
+8,2,2025-12-13,CAR5,5,2,Caribbean

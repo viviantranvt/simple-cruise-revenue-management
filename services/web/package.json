@@ -1,0 +1,25 @@
+{
+  "name": "simple-cruise-rm-web",
+  "private": true,
+  "version": "0.0.2",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 5173"
+  },
+  "dependencies": {
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "@mantine/core": "7.12.2",
+    "@mantine/hooks": "7.12.2",
+    "@tanstack/react-table": "8.10.7",
+    "axios": "1.6.2",
+    "papaparse": "5.4.1",
+    "recharts": "2.12.7"
+  },
+  "devDependencies": {
+    "vite": "5.4.8",
+    "@vitejs/plugin-react": "4.3.1"
+  }
+}

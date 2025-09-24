@@ -1,0 +1,45 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cruise_pg
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: cruisedb
+      POSTGRES_USER: cruise_user
+      POSTGRES_PASSWORD: cruise_pass
+      TZ: UTC
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db:/docker-entrypoint-initdb.d
+      - ./data:/docker-entrypoint-initdb.d/data:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cruise_user -d cruisedb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./services/api
+    container_name: cruise_api
+    environment:
+      DATABASE_URL: postgresql://cruise_user:cruise_pass@postgres:5432/cruisedb
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+
+  web:
+    build: ./services/web
+    container_name: cruise_web
+    environment:
+      - VITE_API_BASE=http://localhost:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
